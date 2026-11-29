@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0    # historial entero: con un solo commit, «git log -- docs/index.html» vería el último commit fuera cual fuera
       - name: ¿Ya está la edición de hoy?
         id: hoy
         if: github.event_name == 'schedule'
